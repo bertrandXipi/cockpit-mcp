@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cockpit": {
+      "command": "python3",
+      "args": ["-I", "/absolute/path/to/cockpit_mcp.py"],
+      "env": { "COCKPIT_URL": "http://127.0.0.1:8780" }
+    }
+  }
+}
