@@ -7,3 +7,5 @@ venv/
 htmlcov/
 .DS_Store
 .env
+.env*
+*.log
