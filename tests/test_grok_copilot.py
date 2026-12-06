@@ -91,7 +91,8 @@ class CopilotTest(unittest.TestCase):
         _, msgs, _ = self.run_turn(script, answers=["n"])
         self.assertIn("operator declined", next(m for m in msgs if m["role"] == "tool")["content"])
         self.assertFalse(any(e[1].startswith("/api/session/aller") for e in self.cockpit.log))
-        self.assertTrue(any(e[1].startswith("/api/") for e in self.cockpit.log))
+        self.bridge.call("cockpit_focus", {"session": "41377"})  # same call, made directly, is logged
+        self.assertTrue(any(e[1].startswith("/api/session/aller") for e in self.cockpit.log))
 
     def test_bridge_refusal_still_applies_with_yes(self):
         script = [{"tool_calls": [tool_call(1, "cockpit_write", {"session": "storefront-theme", "text": "x"})]},
